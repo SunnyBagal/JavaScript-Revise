@@ -1,0 +1,29 @@
+/* Colours in one place. light-dark() picks the right one for the system setting. */
+:root {
+  color-scheme: light dark;
+  --line: light-dark(#e4e4e7, #27272a);
+  --card: light-dark(#ffffff, #18181b);
+  --quiet: light-dark(#71717a, #a1a1aa);
+  font-family: system-ui, sans-serif;
+  background: light-dark(#fafafa, #09090b);
+}
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+#welcome { max-width: 20rem; margin: 15vh auto 0; }
+#welcome form, label { display: grid; gap: 0.5rem; }
+#welcome form { gap: 1rem; }
+header { display: flex; align-items: center; gap: 1rem; }
+header h1 { margin-right: auto; font-size: 1.25rem; }
+#line, .owner { color: var(--quiet); font-size: 0.8rem; }
+.row { display: flex; gap: 0.5rem; }
+input, button { font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+input { flex: 1; min-width: 0; background: var(--card); }
+button { cursor: pointer; background: light-dark(#18181b, #fafafa); color: light-dark(#fafafa, #18181b); }
+button.quiet { background: transparent; color: inherit; }
+#columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+h2 { font-size: 0.9rem; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.75rem; margin-bottom: 0.5rem; }
+article p { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+article .row { align-items: center; }
+article .owner { margin-right: auto; }
+article button { padding: 0.15rem 0.5rem; font-size: 0.8rem; }
+#message { color: light-dark(#dc2626, #f87171); text-align: center; min-height: 1.5rem; }

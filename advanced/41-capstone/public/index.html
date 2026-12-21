@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task board</title>
+    <link rel="icon" href="data:," />
+    <!-- Own files, because our security headers forbid styles and scripts inside the page -->
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <!-- Shown when nobody is logged in -->
+    <main id="welcome" hidden>
+      <h1>Task board</h1>
+      <form id="auth">
+        <label>Name <input name="name" autocomplete="username" required /></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" minlength="12" required /></label>
+        <div class="row">
+          <button value="login">Log in</button>
+          <button value="signup" class="quiet">Sign up</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Shown after the login -->
+    <main id="board" hidden>
+      <header>
+        <h1>Task board</h1>
+        <span id="line"></span>
+        <button id="logout" class="quiet">Log out</button>
+      </header>
+      <form id="add" class="row">
+        <input name="title" aria-label="New task" placeholder="New task" maxlength="120" autocomplete="off" required />
+        <button>Add</button>
+      </form>
+      <div id="columns"></div>
+    </main>
+
+    <p id="message" role="status"></p>
+  </body>
+</html>
