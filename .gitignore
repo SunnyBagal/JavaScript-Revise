@@ -1,4 +1,4 @@
-# Installed libraries. "npm install" recreates this folder from package.json.
+# Installed libraries. "bun install" recreates this folder from package.json.
 node_modules/
 
 # Local secrets and databases must never reach GitHub.
