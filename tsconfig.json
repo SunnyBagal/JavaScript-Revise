@@ -1,0 +1,14 @@
+{
+  // Settings for "bunx tsc", which checks the types of every .ts file.
+  "compilerOptions": {
+    "strict": true, // all safety checks on
+    "noEmit": true, // only check, do not write files. Bun runs the .ts directly.
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler", // finds packages the way Bun does
+    "allowJs": true, // .ts files may import .js files
+    "types": ["bun"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "**/generated"]
+}
