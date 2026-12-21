@@ -1,0 +1,43 @@
+// ══════════════════════════════════════════════════════════════
+//  LESSON 28 · THE PRISMA SCHEMA
+//  One file describes your tables. Prisma creates both from it:
+//
+//      schema.prisma ──┬── prisma db push   ──▶ the tables in PostgreSQL
+//                      └── prisma generate  ──▶ a client that knows your tables
+// ══════════════════════════════════════════════════════════════
+
+// What to generate, and where to put it.
+generator client {
+  provider = "prisma-client"
+  output   = "./generated" // not in Git. "bun run prisma:setup" creates it again.
+}
+
+// Which database. The address itself is in prisma.config.ts.
+datasource db {
+  provider = "postgresql"
+}
+
+// A model is a table. Each line is: name, type, rules.
+model Author {
+  id    Int    @id @default(autoincrement()) // primary key that counts up
+  name  String @unique
+  books Book[] // one author, many books. No real column, only for you.
+}
+
+model Book {
+  id       Int      @id @default(autoincrement())
+  title    String
+  pages    Int
+  isbn     String?  @unique // ? = may be empty
+  addedAt  DateTime @default(now())
+  authorId Int // the real column: a foreign key (lesson 26)
+  author   Author   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  tags     Tag[] // many to many. Prisma manages the table in between.
+
+  @@index([authorId]) // makes "all books of this author" fast
+}
+
+model Tag {
+  name  String @id
+  books Book[]
+}

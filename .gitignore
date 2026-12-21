@@ -10,4 +10,7 @@ node_modules/
 # Files that lesson scripts create while running.
 playground/
 
+# Written by Prisma from schema.prisma. "bun run prisma:setup" creates it.
+generated/
+
 .DS_Store

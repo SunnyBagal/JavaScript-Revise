@@ -7,6 +7,10 @@
   "engines": {
     "bun": ">=1.5.0"
   },
+  "scripts": {
+    "prisma:setup": "prisma db push --config advanced/28-prisma/prisma.config.ts && prisma generate --config advanced/28-prisma/prisma.config.ts",
+    "types": "tsc"
+  },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
