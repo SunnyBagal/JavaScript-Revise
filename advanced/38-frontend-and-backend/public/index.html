@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Makes the page fit on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todos</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { max-width: 26rem; margin: 3rem auto; padding: 0 1rem; }
+      form { display: flex; gap: 0.5rem; }
+      input[type="text"] { flex: 1; min-width: 0; }
+      input[type="text"], button { font: inherit; padding: 0.5rem 0.75rem; border: 1px solid #8885; border-radius: 0.5rem; }
+      ul { list-style: none; padding: 0; }
+      li label { display: flex; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #8883; }
+      li:has(:checked) span { text-decoration: line-through; opacity: 0.55; }
+      #message { min-height: 1.5rem; color: #dc2626; }
+    </style>
+  </head>
+  <body>
+    <h1>Todos</h1>
+
+    <!-- A real form: Enter works, and screen readers understand it -->
+    <form id="form">
+      <input type="text" name="title" aria-label="New todo" placeholder="New todo" autocomplete="off" />
+      <button>Add</button>
+    </form>
+
+    <!-- role="status": screen readers read out what appears in here -->
+    <p id="message" role="status"></p>
+
+    <!-- app.js fills this list -->
+    <ul id="list"></ul>
+
+    <!-- type="module" allows import and await, and runs after the HTML is there -->
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
