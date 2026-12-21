@@ -25,7 +25,7 @@ Lessons 27 to 31, 35, 37 and 41 need PostgreSQL, MongoDB or Redis. Start Docker 
 ```sh
 docker compose up -d     # start all three
 bun run prisma:setup     # once, before lesson 28
-docker compose down      # stop them, the data stays
+docker compose down      # stop them. PostgreSQL and MongoDB keep their data, Redis starts empty
 ```
 
 ## Lessons
