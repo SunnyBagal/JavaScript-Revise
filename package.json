@@ -1,0 +1,14 @@
+{
+  "name": "javascript-zero-to-hero",
+  "version": "1.0.0",
+  "description": "JavaScript lessons from first variable to a real-time backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.4"
+  }
+}

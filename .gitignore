@@ -1,0 +1,13 @@
+# Installed libraries. "npm install" recreates this folder from package.json.
+node_modules/
+
+# Local secrets and databases must never reach GitHub.
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Files that lesson scripts create while running.
+playground/
+
+.DS_Store
