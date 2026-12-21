@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Open this file in your browser: a double click is enough. Nothing has to be started. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript progress</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><path d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <link rel="stylesheet" href="tracker/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <h1>JavaScript</h1>
+        <button id="import" type="button">Import</button>
+        <button id="export" type="button">Export</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+      </header>
+
+      <section class="card summary" aria-label="Summary">
+        <dl class="numbers">
+          <div><dt>Finished</dt><dd id="total"></dd></div>
+          <div><dt>Today</dt><dd id="today"></dd></div>
+          <div><dt>Streak</dt><dd id="streak"></dd></div>
+        </dl>
+        <div class="next" id="next">
+          Next: <a id="next-title" target="_blank"></a>
+          <div class="command"><code id="next-command"></code><button id="copy" type="button">Copy</button></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div role="tablist" id="tabs" aria-label="Level"></div>
+        <ul id="lessons"></ul>
+      </section>
+
+      <section class="card chart">
+        <div class="chart-head">
+          <div>
+            <h2>Activity</h2>
+            <p class="insight" id="area-insight"></p>
+          </div>
+          <div class="segments" role="group" aria-label="Period">
+            <button type="button" data-range="7" aria-pressed="false">7 days</button>
+            <button type="button" data-range="30" aria-pressed="true">30 days</button>
+            <button type="button" data-range="84" aria-pressed="false">12 weeks</button>
+          </div>
+        </div>
+        <div id="area-chart"></div>
+        <div class="legend"><span class="lesson">Lessons</span><span class="exercise">Exercises</span></div>
+      </section>
+
+      <div class="grid-3">
+        <section class="card chart">
+          <div class="chart-head"><div><h2>Weekdays</h2><p class="insight" id="bar-insight"></p></div></div>
+          <div id="bar-chart"></div>
+        </section>
+        <section class="card chart">
+          <div class="chart-head"><div><h2>Topics</h2><p class="insight" id="radar-insight"></p></div></div>
+          <div id="radar-chart"></div>
+        </section>
+        <section class="card chart">
+          <div class="chart-head"><div><h2>Levels</h2><p class="insight" id="radial-insight"></p></div></div>
+          <div id="radial-chart"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="tooltip" hidden></div>
+    <div id="undo" class="card" role="status" hidden>
+      <span id="undo-text"></span><button id="undo-button" type="button">Undo</button>
+    </div>
+
+    <!-- Order matters: each file uses names from the files above it. Plain scripts instead
+         of modules, because browsers refuse modules on pages that are opened from disk. -->
+    <script src="tracker/lessons.js"></script>
+    <script src="tracker/store.js"></script>
+    <script src="tracker/svg.js"></script>
+    <script src="tracker/charts/area.js"></script>
+    <script src="tracker/charts/bar.js"></script>
+    <script src="tracker/charts/radar.js"></script>
+    <script src="tracker/charts/radial.js"></script>
+    <script src="tracker/list.js"></script>
+    <script src="tracker/backup.js"></script>
+    <script src="tracker/main.js"></script>
+  </body>
+</html>
