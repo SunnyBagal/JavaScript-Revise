@@ -73,7 +73,7 @@ console.log(score); // 15
 console.log("\n4. Types");
 
 const language = "JavaScript"; // string: text, always inside quotes
-const lessons = 32; // number: whole numbers and decimals are the same type
+const lessons = 41; // number: whole numbers and decimals are the same type
 const isFun = true; // boolean: only true or false, used for decisions
 let nickname; // undefined: the name exists, but nobody gave it a value
 const middleName = null; // null: "empty", and somebody chose that on purpose

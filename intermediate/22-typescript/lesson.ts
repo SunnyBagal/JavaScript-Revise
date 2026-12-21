@@ -25,7 +25,7 @@ console.log("1. Basic types");
 
 // name: type. Usually TypeScript finds the type by itself, so leave it out.
 const city: string = "Pune";
-const lessons = 40; // understood as a number without any help
+const lessons = 41; // understood as a number without any help
 const tags: string[] = ["js", "ts"]; // a list of strings
 console.log(city, lessons, tags);
 
