@@ -1,0 +1,37 @@
+# The databases used from lesson 27 onwards.
+#
+#   docker compose up -d       start all three in the background
+#   docker compose ps          are they running?
+#   docker compose down        stop them, keep the data
+#   docker compose down -v     stop them and delete the data
+#
+# Why Docker: one command gives you the same versions on every computer,
+# and nothing is installed on your machine itself.
+
+name: javascript-revise
+
+services:
+  # Tables, relations, transactions. Lessons 27 and 28.
+  postgres:
+    image: postgres:18
+    ports: ["127.0.0.1:5432:5432"] # 127.0.0.1 = reachable from this computer only
+    environment:
+      POSTGRES_USER: learn
+      POSTGRES_PASSWORD: learn # fine for practice, never for a real server
+      POSTGRES_DB: learn
+    volumes: ["postgres-data:/var/lib/postgresql"] # keeps data between restarts
+
+  # Documents that look like JavaScript objects. Lesson 29.
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+
+  # Very fast memory storage: cache, counters, pub/sub, queues. Lessons 30, 31, 35, 37.
+  redis:
+    image: redis:8
+    ports: ["127.0.0.1:6379:6379"]
+
+volumes:
+  postgres-data:
+  mongo-data:
